@@ -1,248 +1,728 @@
 <!DOCTYPE html>
-<html lang="ar" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>وكالتك الرقمية - تسويق وتطوير</title>
+  <title>وكالة رقمية احترافية | هوية زرقاء</title>
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- أحدث إصدار من Font Awesome 6.7.2 (أكتوبر 2024) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'DM Sans', sans-serif; background: #fff; color: #1e1e1e; scroll-behavior: smooth; }
-    a { text-decoration: none; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-    .brand-color { color: #ed1c24; }
-    .btn { display: inline-block; padding: 14px 36px; border-radius: 50px; font-weight: 700; transition: .3s; border: 2px solid #ed1c24; color: #fff; background: #ed1c24; }
-    .btn-outline { background: transparent; color: #ed1c24; }
-    .btn-outline:hover { background: #ed1c24; color: #fff; }
-    .section { padding: 80px 0; }
-    .section-title { font-size: 2.5rem; margin-bottom: 10px; }
-    .section-sub { font-size: 1rem; color: #666; }
+    /* -------------------- RESET & VARIABLES -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --primary: #0066FF;
+      --primary-dark: #0047B3;
+      --secondary: #0A2540;
+      --light-bg: #F4F8FE;
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --shadow: 0 20px 60px rgba(0, 102, 255, 0.12);
+      --radius: 24px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #fff;
+      color: var(--secondary);
+      line-height: 1.7;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section { padding: 100px 0; }
+    .section-label {
+      display: inline-block;
+      background: rgba(0, 102, 255, 0.1);
+      color: var(--primary);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-title .highlight {
+      color: var(--primary);
+      position: relative;
+    }
+    .section-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: rgba(0, 102, 255, 0.2);
+      border-radius: 10px;
+      z-index: -1;
+    }
+    .section-sub {
+      font-size: 1.1rem;
+      color: #5A6B7C;
+      max-width: 600px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 60px;
+      font-weight: 700;
+      border: none;
+      transition: var(--transition);
+      box-shadow: 0 8px 30px rgba(0, 102, 255, 0.3);
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 102, 255, 0.4);
+      background: var(--primary-dark);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      color: var(--secondary);
+      padding: 16px 40px;
+      border-radius: 60px;
+      font-weight: 700;
+      border: 2px solid #E2E8F0;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-4px);
+    }
 
-    /* Header */
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #eee; }
-    .logo img { height: 50px; }
-    nav ul { display: flex; gap: 30px; list-style: none; }
-    nav a { color: #222; font-weight: 600; }
-    nav a:hover { color: #ed1c24; }
+    /* -------------------- GLASS HEADER -------------------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      padding: 16px 0;
+      transition: var(--transition);
+      background: transparent;
+    }
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      padding: 10px 0;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo img {
+      height: 46px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 36px;
+      align-items: center;
+    }
+    nav a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      transition: var(--transition);
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+    nav a:hover { color: var(--primary); }
+    nav a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--primary-dark) !important; color: #fff !important; }
 
-    /* Hero */
-    .hero { min-height: 80vh; display: flex; align-items: center; background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%); }
-    .hero h1 { font-size: 3.5rem; line-height: 1.2; }
-    .hero .sub { font-size: 1.1rem; color: #555; margin: 20px 0; }
+    /* -------------------- HERO -------------------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #F0F7FF 0%, #FFFFFF 100%);
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,102,255,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #5A6B7C;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-image img {
+      width: 100%;
+      max-width: 560px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-16px); }
+      100% { transform: translateY(0px); }
+    }
+    .typing-text { color: var(--primary); border-left: 4px solid var(--primary); padding-right: 8px; }
 
-    /* Services */
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
-    .service-card { background: #f9f9f9; padding: 30px; border-radius: 20px; transition: .3s; text-align: center; }
-    .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
-    .service-card i { font-size: 3rem; color: #ed1c24; margin-bottom: 20px; }
-    .service-card h3 { margin-bottom: 10px; }
+    /* -------------------- SERVICES -------------------- */
+    .services { background: var(--light-bg); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .service-card {
+      background: #fff;
+      padding: 40px 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.02);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 70px rgba(0, 102, 255, 0.10);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card .icon {
+      width: 68px;
+      height: 68px;
+      background: rgba(0, 102, 255, 0.08);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 24px;
+      transition: var(--transition);
+    }
+    .service-card:hover .icon { background: var(--primary); color: #fff; }
+    .service-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+    .service-card p { color: #5A6B7C; }
 
-    /* Portfolio */
-    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 40px; }
-    .portfolio-item { background: #eee; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #333; background-size: cover; background-position: center; transition: .3s; }
+    /* -------------------- PORTFOLIO -------------------- */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .portfolio-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: #E2E8F0;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      transition: var(--transition);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
     .portfolio-item:hover { transform: scale(1.02); }
+    .portfolio-item .overlay {
+      background: linear-gradient(transparent, rgba(10, 37, 64, 0.8));
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+    }
+    .portfolio-item .label {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .portfolio-item .label small { display: block; font-weight: 400; opacity: 0.8; font-size: 0.8rem; }
 
-    /* Testimonials */
-    .testimonial-slider { display: flex; gap: 30px; overflow-x: auto; padding: 20px 0; scroll-snap-type: x mandatory; }
-    .testimonial-card { min-width: 300px; background: #fafafa; padding: 30px; border-radius: 20px; scroll-snap-align: start; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-    .testimonial-card .stars { color: #ed1c24; }
+    /* -------------------- STATS -------------------- */
+    .stats {
+      background: var(--secondary);
+      color: #fff;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+    .stat-item .number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+    .stat-item .label { opacity: 0.7; font-weight: 600; }
 
-    /* Stats */
-    .stats { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; margin: 40px 0; }
-    .stat-item { text-align: center; }
-    .stat-number { font-size: 3rem; font-weight: 700; color: #ed1c24; }
+    /* -------------------- TESTIMONIALS -------------------- */
+    .testimonials-slider {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 48px;
+    }
+    .testimonial-card {
+      background: #fff;
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #F0F4FF;
+    }
+    .testimonial-card .stars { color: #FBBF24; margin-bottom: 12px; }
+    .testimonial-card p { font-style: italic; margin-bottom: 16px; }
+    .testimonial-card .author { font-weight: 700; }
+    .testimonial-card .role { font-size: 0.85rem; color: #5A6B7C; }
 
-    /* Clients */
-    .clients-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin: 40px 0; }
-    .clients-logos img { height: 40px; filter: grayscale(1); opacity: 0.6; transition: .3s; }
-    .clients-logos img:hover { filter: grayscale(0); opacity: 1; }
+    /* -------------------- CLIENTS -------------------- */
+    .clients-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 50px 80px;
+      margin-top: 40px;
+      align-items: center;
+    }
+    .clients-grid img {
+      height: 40px;
+      filter: grayscale(1) brightness(1.2);
+      opacity: 0.5;
+      transition: var(--transition);
+    }
+    .clients-grid img:hover { filter: grayscale(0); opacity: 1; }
 
-    /* Footer */
-    footer { background: #111; color: #ccc; padding: 40px 0; margin-top: 40px; }
-    footer .flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; }
-    footer input { padding: 12px 20px; border-radius: 50px; border: none; width: 250px; }
-    footer .btn-sub { background: #ed1c24; color: #fff; border: none; padding: 12px 30px; border-radius: 50px; cursor: pointer; }
+    /* -------------------- CTA -------------------- */
+    .cta-section {
+      background: linear-gradient(135deg, var(--secondary) 0%, #0D2B4E 100%);
+      border-radius: var(--radius);
+      padding: 80px 60px;
+      text-align: center;
+      color: #fff;
+    }
+    .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px; }
+    .cta-section p { opacity: 0.8; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .cta-section .btn-primary { background: #fff; color: var(--secondary); box-shadow: none; }
+    .cta-section .btn-primary:hover { background: #F0F7FF; transform: translateY(-4px); }
 
-    .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-    .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+    /* -------------------- FOOTER -------------------- */
+    footer {
+      background: var(--secondary);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 0 30px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 40px;
+    }
+    .footer-brand img { height: 40px; filter: brightness(10); margin-bottom: 16px; }
+    .footer-brand p { max-width: 300px; }
+    .footer-col h4 { color: #fff; margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a:hover { color: var(--primary); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; text-align: center; }
 
+    /* -------------------- SCROLL ANIMATIONS -------------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* -------------------- RESPONSIVE -------------------- */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-content p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-image img { max-width: 400px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 768px) {
-      .hero h1 { font-size: 2.2rem; }
-      nav ul { gap: 15px; font-size: 0.9rem; }
+      nav ul { gap: 16px; }
+      nav ul li:not(.nav-cta) { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .cta-section { padding: 40px 24px; }
+      .stats-grid { gap: 20px; }
+      .stat-item .number { font-size: 2.5rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header class="container">
-    <div class="logo">
-      <img src="https://dcentrify.com/wp-content/uploads/2023/04/dcentrify-logo_instagram.png" alt="Logo" style="height:50px;">
+  <!-- ==================== HEADER ==================== -->
+  <header id="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="https://via.placeholder.com/160x46/0A2540/FFFFFF?text=LOGO" alt="Logo">
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#services">خدمات</a></li>
+          <li><a href="#portfolio">أعمال</a></li>
+          <li><a href="#testimonials">آراء</a></li>
+          <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav>
-      <ul>
-        <li><a href="#">الرئيسية</a></li>
-        <li><a href="#">عن</a></li>
-        <li><a href="#">أعمالنا</a></li>
-        <li><a href="#">خدمات</a></li>
-        <li><a href="#">اتصل</a></li>
-      </ul>
-    </nav>
   </header>
 
-  <!-- HERO -->
+  <!-- ==================== HERO ==================== -->
   <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="section-label"><i class="fas fa-rocket" style="margin-left: 8px;"></i> الريادة الرقمية</span>
+        <h1>
+          نبني هويتك <br>
+          <span class="typing-text" id="typed-text"></span>
+        </h1>
+        <p>نحوّل أفكارك إلى منصات رقمية متكاملة، بتصميم عصري واستراتيجيات تسويقية مبنية على البيانات.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">ابدأ مشروعك <i class="fas fa-arrow-right"></i></a>
+          <a href="#portfolio" class="btn-outline"><i class="fas fa-arrow-trend-up"></i> استعرض أعمالنا</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://undraw.co/illustrations/illustrations/svg/undraw_product_teardown_elol.svg" alt="Hero Illustration">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section class="services section" id="services">
     <div class="container">
-      <p class="sub" style="color:#ed1c24; font-weight:700;">نُشغّل مستقبلك الرقمي</p>
-      <h1>نحوّل أعمالك إلى <span class="brand-color">قوة رقمية</span></h1>
-      <p class="sub">وكالة رائدة في التسويق الرقمي وتطوير المواقع وتطبيقات الجوال</p>
-      <a href="#" class="btn">استكشف أعمالنا <i class="fas fa-arrow-right"></i></a>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="section container">
-    <h2 class="section-title">خدماتنا</h2>
-    <p class="section-sub">شريكك الاستراتيجي لحلول البرمجيات والتسويق المبتكرة</p>
-    <div class="services-grid">
-      <div class="service-card animate-on-scroll">
-        <i class="fas fa-laptop-code"></i>
-        <h3>تطوير الويب والتطبيقات</h3>
-        <p>مواقع مخصصة، متاجر إلكترونية، تطبيقات موبايل، ودعم فني مستمر.</p>
+      <div class="reveal">
+        <span class="section-label"><i class="fas fa-cubes" style="margin-left: 8px;"></i> ماذا نقدم</span>
+        <h2 class="section-title">خدمات <span class="highlight">احترافية</span> متكاملة</h2>
+        <p class="section-sub">من التصميم إلى التسويق، نقدم لك حلولاً رقمية شاملة تحت سقف واحد.</p>
       </div>
-      <div class="service-card animate-on-scroll">
-        <i class="fas fa-chart-line"></i>
-        <h3>التسويق الرقمي</h3>
-        <p>SEO، إعلانات مدفوعة، تسويق بالمحتوى، وإدارة حملات احترافية.</p>
-      </div>
-      <div class="service-card animate-on-scroll">
-        <i class="fas fa-paint-brush"></i>
-        <h3>الهوية والتصميم</h3>
-        <p>تصميم هوية بصرية، UX/UI، جرافيك، وتغليف مميز.</p>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="icon"><i class="fas fa-code"></i></div>
+          <h3>تطوير الويب والتطبيقات</h3>
+          <p>مواقع ووردبريس، متاجر إلكترونية، تطبيقات موبايل بنظام iOS و Android، مع دعم فني متواصل.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="icon"><i class="fas fa-bullseye"></i></div>
+          <h3>التسويق الرقمي</h3>
+          <p>تحسين محركات البحث (SEO)، إعلانات مدفوعة (Google Ads / Meta)، وإدارة حسابات التواصل الاجتماعي.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="icon"><i class="fas fa-pen-nib"></i></div>
+          <h3>الهوية والعلامة التجارية</h3>
+          <p>تصميم هوية بصرية متكاملة، شعارات، تجربة مستخدم (UX/UI)، وتغليف إبداعي يميزك عن المنافسين.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
-  <section class="section container">
-    <h2 class="section-title">أحدث المشاريع</h2>
-    <div class="portfolio-grid">
-      <div class="portfolio-item" style="background-image: url('https://dcentrify.com/wp-content/uploads/2025/08/Olympian-Keys-min.jpg');">Olympian Keys</div>
-      <div class="portfolio-item" style="background-image: url('https://dcentrify.com/wp-content/uploads/2025/05/skyline-rental-min.jpg');">Skyline Rental</div>
-      <div class="portfolio-item" style="background-image: url('https://dcentrify.com/wp-content/uploads/2025/05/stemica-labs-min.jpg');">Stemica Labs</div>
-      <div class="portfolio-item" style="background-image: url('https://dcentrify.com/wp-content/uploads/2023/12/Palette-Levant-Dcentrify.jpg');">Palette</div>
-    </div>
-  </section>
-
-  <!-- STATS -->
-  <section class="section container">
-    <div class="stats">
-      <div class="stat-item animate-on-scroll"><div class="stat-number" data-count="230">0</div><p>عميل سعداء</p></div>
-      <div class="stat-item animate-on-scroll"><div class="stat-number" data-count="150">0</div><p>تطبيق يعمل</p></div>
-      <div class="stat-item animate-on-scroll"><div class="stat-number" data-count="98">0</div><p>نسبة نجاح</p></div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section container">
-    <h2 class="section-title">آراء العملاء</h2>
-    <div class="testimonial-slider">
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>“عمل احترافي وسريع، أوصلنا للصفحة الأولى في جوجل خلال وقت قياسي.”</p>
-        <h4>أحمد الدباغ</h4>
-        <small>مدير تسويق</small>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>“تصميم مميز ودعم مستمر، تجربة رائعة مع فريق Dcentrify.”</p>
-        <h4>سارة خالد</h4>
-        <small>صاحبة متجر إلكتروني</small>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>“أفضل وكالة تعاملت معها، نتائج حقيقية وتفاني في العمل.”</p>
-        <h4>محمد الزين</h4>
-        <small>رئيس تنفيذي</small>
-      </div>
-    </div>
-  </section>
-
-  <!-- CLIENTS -->
-  <section class="section container">
-    <h2 class="section-title">من يثق بنا</h2>
-    <div class="clients-logos">
-      <img src="https://dcentrify.com/wp-content/uploads/2023/08/Zeidan-legal.png" alt="Zeidan">
-      <img src="https://dcentrify.com/wp-content/uploads/2023/08/Lebanon-chalet-lebanon.png" alt="Chalet">
-      <img src="https://dcentrify.com/wp-content/uploads/2023/08/Saudi-Arabia-Utrac.png" alt="Utrac">
-      <img src="https://dcentrify.com/wp-content/uploads/2025/03/stemica.png" alt="Stemica">
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section style="background: #ed1c24; color: #fff; padding: 60px 0; text-align: center;">
+  <!-- ==================== PORTFOLIO ==================== -->
+  <section class="section" id="portfolio" style="background: #fff;">
     <div class="container">
-      <h2 style="font-size: 2.5rem;">جاهز لبدء مشروعك؟</h2>
-      <p style="margin: 20px 0;">تواصل معنا الآن واحصل على استشارة مجانية</p>
-      <a href="#" class="btn" style="background:#fff; color:#ed1c24; border-color:#fff;">تواصل معنا</a>
+      <div class="reveal">
+        <span class="section-label"><i class="fas fa-trophy" style="margin-left: 8px;"></i> أعمالنا</span>
+        <h2 class="section-title">مشاريع <span class="highlight">نفخر</span> بها</h2>
+        <p class="section-sub">نقدم حلولاً رقمية مبتكرة لعملائنا حول العالم.</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-item reveal" style="background-image: url('https://picsum.photos/seed/1/600/400');">
+          <div class="overlay"></div>
+          <div class="label">منصة أولمبيان <small><i class="fas fa-globe"></i> تطوير ويب</small></div>
+        </div>
+        <div class="portfolio-item reveal" style="background-image: url('https://picsum.photos/seed/2/600/400');">
+          <div class="overlay"></div>
+          <div class="label">سكاي لاين رينتال <small><i class="fas fa-palette"></i> تصميم هوية</small></div>
+        </div>
+        <div class="portfolio-item reveal" style="background-image: url('https://picsum.photos/seed/3/600/400');">
+          <div class="overlay"></div>
+          <div class="label">ستيميكا لابز <small><i class="fas fa-chart-simple"></i> تسويق رقمي</small></div>
+        </div>
+        <div class="portfolio-item reveal" style="background-image: url('https://picsum.photos/seed/4/600/400');">
+          <div class="overlay"></div>
+          <div class="label">باليت هير <small><i class="fas fa-mobile-screen-button"></i> تطبيق موبايل</small></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- ==================== STATS ==================== -->
+  <section class="stats section">
+    <div class="container stats-grid">
+      <div class="stat-item reveal">
+        <span class="number" data-target="230">0</span>
+        <span class="label"><i class="fas fa-user-check" style="margin-left: 6px;"></i> عميل سعيد</span>
+      </div>
+      <div class="stat-item reveal">
+        <span class="number" data-target="150">0</span>
+        <span class="label"><i class="fas fa-folder-open" style="margin-left: 6px;"></i> مشروع منجز</span>
+      </div>
+      <div class="stat-item reveal">
+        <span class="number" data-target="98">0</span>
+        <span class="label"><i class="fas fa-medal" style="margin-left: 6px;"></i> نسبة نجاح %</span>
+      </div>
+      <div class="stat-item reveal">
+        <span class="number" data-target="12">0</span>
+        <span class="label"><i class="fas fa-award" style="margin-left: 6px;"></i> جائزة تقنية</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="section" id="testimonials" style="background: var(--light-bg);">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label"><i class="fas fa-comment-dots" style="margin-left: 8px;"></i> آراء العملاء</span>
+        <h2 class="section-title">ماذا يقولون <span class="highlight">عنّا</span></h2>
+      </div>
+      <div class="testimonials-slider">
+        <div class="testimonial-card reveal">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>“احترافية عالية في العمل، استطاعوا تحويل فكرتنا إلى منصة رقمية متكاملة في وقت قياسي.”</p>
+          <div class="author">أحمد الدباغ</div>
+          <div class="role">CEO, TechStart</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>“فريق مبدع ومتفانٍ، خدمات التسويق الرقمي حققت لنا نمواً يتجاوز 200% في المبيعات خلال 3 أشهر.”</p>
+          <div class="author">سارة الخالدي</div>
+          <div class="role">مديرة التسويق، ماجنت ستور</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>“التواصل والدقة في التنفيذ كانوا ممتازين. أوصي بشدة بخدماتهم لأي شركة تبحث عن التميز الرقمي.”</p>
+          <div class="author">مهند الزهراني</div>
+          <div class="role">مؤسس، سمارت هب</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLIENTS ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="reveal" style="text-align:center;">
+        <span class="section-label"><i class="fas fa-handshake" style="margin-left: 8px;"></i> شركاؤنا</span>
+        <h2 class="section-title">علامات <span class="highlight">تثق</span> بنا</h2>
+      </div>
+      <div class="clients-grid reveal">
+        <img src="https://via.placeholder.com/120x40/CCCCCC/0A2540?text=Google" alt="Google">
+        <img src="https://via.placeholder.com/120x40/CCCCCC/0A2540?text=Microsoft" alt="Microsoft">
+        <img src="https://via.placeholder.com/120x40/CCCCCC/0A2540?text=Amazon" alt="Amazon">
+        <img src="https://via.placeholder.com/120x40/CCCCCC/0A2540?text=Meta" alt="Meta">
+        <img src="https://via.placeholder.com/120x40/CCCCCC/0A2540?text=Stripe" alt="Stripe">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA SECTION ==================== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta-section reveal">
+        <span class="section-label" style="background:rgba(255,255,255,0.15); color:#fff;"><i class="fas fa-wand-magic-sparkles" style="margin-left: 8px;"></i> لنبدأ معاً</span>
+        <h2>هل أنت مستعد لـ <span style="color: #0066FF; background: #fff; padding: 0 12px; border-radius: 12px;">الانطلاق الرقمي</span>؟</h2>
+        <p>احصل على استشارة مجانية مع خبرائنا، ونضع لك خارطة طريق لنجاحك الرقمي.</p>
+        <a href="#" class="btn-primary">تواصل مع فريقنا <i class="fas fa-arrow-left"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
   <footer>
     <div class="container">
-      <div class="flex">
-        <div>
-          <img src="https://dcentrify.com/wp-content/uploads/2023/04/dcentrify-logo_instagram.png" alt="logo" style="height:50px; filter: brightness(10);">
-          <p style="margin-top:15px;">نحوّل الأفكار إلى واقع رقمي.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="https://via.placeholder.com/160x46/FFFFFF/0A2540?text=LOGO" alt="Logo">
+          <p>شريكك الموثوق في التحول الرقمي. نصنع الفرق بينك وبين المنافسين.</p>
         </div>
-        <div>
-          <h4>تواصل معنا</h4>
-          <p><i class="fas fa-envelope"></i> info@dcentrify.com</p>
-          <p><i class="fas fa-phone"></i> +961 76 590 040</p>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#services"><i class="fas fa-chevron-left" style="width:16px;"></i> خدماتنا</a></li>
+            <li><a href="#portfolio"><i class="fas fa-chevron-left" style="width:16px;"></i> أعمالنا</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left" style="width:16px;"></i> المدونة</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left" style="width:16px;"></i> الوظائف</a></li>
+          </ul>
         </div>
-        <div>
-          <h4>النشرة البريدية</h4>
-          <form>
-            <input type="email" placeholder="بريدك الإلكتروني">
-            <button class="btn-sub">اشترك</button>
-          </form>
+        <div class="footer-col">
+          <h4>معلومات الاتصال</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt" style="color: var(--primary); width:20px;"></i> لبنان، بيروت</li>
+            <li><i class="fas fa-phone" style="color: var(--primary); width:20px;"></i> +961 76 590 040</li>
+            <li><i class="fas fa-envelope" style="color: var(--primary); width:20px;"></i> info@agency.com</li>
+          </ul>
         </div>
       </div>
-      <hr style="margin:30px 0; border-color:#333;">
-      <p style="text-align:center;">© 2025 جميع الحقوق محفوظة – Dcentrify</p>
+      <div class="footer-bottom">
+        <p>© 2025 جميع الحقوق محفوظة | تصميم وتطوير <span style="color: #fff;">وكالتك الرقمية</span></p>
+      </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
+  <!-- ==================== SCRIPTS ==================== -->
   <script>
-    // عدادات متحركة
-    document.querySelectorAll('.stat-number').forEach(el => {
-      const target = parseInt(el.dataset.count);
-      let current = 0;
-      const increment = Math.ceil(target / 60);
-      const update = () => {
-        current += increment;
-        if (current >= target) { el.textContent = target; return; }
-        el.textContent = current;
-        requestAnimationFrame(update);
-      };
-      const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) update();
-      });
-      observer.observe(el);
+    // 1. TYPING EFFECT
+    const texts = ["علامة تجارية مميزة", "منصة رقمية متطورة", "استراتيجية تسويقية ذكية"];
+    let index = 0, charIndex = 0, isDeleting = false;
+    const typedEl = document.getElementById('typed-text');
+
+    function typeEffect() {
+      const current = texts[index];
+      if (isDeleting) {
+        typedEl.textContent = current.substring(0, charIndex--);
+        if (charIndex < 0) { isDeleting = false; index = (index + 1) % texts.length; setTimeout(typeEffect, 400); return; }
+        setTimeout(typeEffect, 50);
+      } else {
+        typedEl.textContent = current.substring(0, charIndex++);
+        if (charIndex > current.length) { isDeleting = true; setTimeout(typeEffect, 1500); return; }
+        setTimeout(typeEffect, 80);
+      }
+    }
+    typeEffect();
+
+    // 2. STICKY HEADER
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
     });
 
-    // ظهور العناصر عند التمرير
-    const observers = new IntersectionObserver((entries) => {
+    // 3. COUNTER ANIMATION (Intersection Observer)
+    const counters = document.querySelectorAll('.stat-item .number');
+    const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          let current = 0;
+          const increment = Math.ceil(target / 80);
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) { el.textContent = target; clearInterval(timer); return; }
+            el.textContent = current;
+          }, 16);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // 4. REVEAL ON SCROLL
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => revealObserver.observe(r));
+
+    // 5. SMOOTH SCROLL for nav links
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observers.observe(el));
   </script>
+
 </body>
 </html>
