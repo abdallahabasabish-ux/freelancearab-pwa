@@ -4,12 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>وكالة رقمية احترافية | هوية زرقاء</title>
-  <!-- Google Fonts -->
+  
+  <!-- ========== 1. خط Almarai (أحدث إصدار) ========== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <!-- أحدث إصدار من Font Awesome 6.7.2 (أكتوبر 2024) -->
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  
+  <!-- ========== 2. أحدث Font Awesome 6.7.2 ========== -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  
   <style>
     /* -------------------- RESET & VARIABLES -------------------- */
     * {
@@ -18,21 +21,21 @@
       box-sizing: border-box;
     }
     :root {
-      --primary: #0066FF;
-      --primary-dark: #0047B3;
+      --primary: #004aad;          /* الهوية الأساسية الجديدة */
+      --primary-dark: #003380;     /* الدرجة الداكنة للـ Hover */
       --secondary: #0A2540;
       --light-bg: #F4F8FE;
       --glass-bg: rgba(255, 255, 255, 0.75);
-      --shadow: 0 20px 60px rgba(0, 102, 255, 0.12);
+      --shadow: 0 20px 60px rgba(0, 74, 173, 0.15);
       --radius: 24px;
       --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Almarai', sans-serif; /* خط عربي احترافي */
       background: #fff;
       color: var(--secondary);
-      line-height: 1.7;
+      line-height: 1.8;
     }
     a { text-decoration: none; color: inherit; }
     .container {
@@ -43,7 +46,7 @@
     .section { padding: 100px 0; }
     .section-label {
       display: inline-block;
-      background: rgba(0, 102, 255, 0.1);
+      background: rgba(0, 74, 173, 0.1);
       color: var(--primary);
       padding: 6px 18px;
       border-radius: 50px;
@@ -69,7 +72,7 @@
       left: 0;
       width: 100%;
       height: 8px;
-      background: rgba(0, 102, 255, 0.2);
+      background: rgba(0, 74, 173, 0.2);
       border-radius: 10px;
       z-index: -1;
     }
@@ -89,12 +92,12 @@
       font-weight: 700;
       border: none;
       transition: var(--transition);
-      box-shadow: 0 8px 30px rgba(0, 102, 255, 0.3);
+      box-shadow: 0 8px 30px rgba(0, 74, 173, 0.3);
       cursor: pointer;
     }
     .btn-primary:hover {
       transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0, 102, 255, 0.4);
+      box-shadow: 0 16px 40px rgba(0, 74, 173, 0.4);
       background: var(--primary-dark);
     }
     .btn-outline {
@@ -140,8 +143,9 @@
       align-items: center;
     }
     .logo img {
-      height: 46px;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+      height: 50px; /* عدّل الارتفاع حسب حجم شعارك */
+      width: auto;
+      display: block;
     }
     nav ul {
       display: flex;
@@ -150,7 +154,7 @@
       align-items: center;
     }
     nav a {
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
       color: var(--secondary);
       transition: var(--transition);
@@ -195,7 +199,7 @@
       right: -10%;
       width: 600px;
       height: 600px;
-      background: radial-gradient(circle, rgba(0,102,255,0.06) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(0,74,173,0.06) 0%, transparent 70%);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -263,13 +267,13 @@
     }
     .service-card:hover {
       transform: translateY(-12px);
-      box-shadow: 0 30px 70px rgba(0, 102, 255, 0.10);
+      box-shadow: 0 30px 70px rgba(0, 74, 173, 0.10);
     }
     .service-card:hover::before { opacity: 1; }
     .service-card .icon {
       width: 68px;
       height: 68px;
-      background: rgba(0, 102, 255, 0.08);
+      background: rgba(0, 74, 173, 0.08);
       border-radius: 20px;
       display: flex;
       align-items: center;
@@ -338,7 +342,7 @@
       color: var(--primary);
       display: block;
     }
-    .stat-item .label { opacity: 0.7; font-weight: 600; }
+    .stat-item .label { opacity: 0.7; font-weight: 700; }
 
     /* -------------------- TESTIMONIALS -------------------- */
     .testimonials-slider {
@@ -402,7 +406,7 @@
       gap: 60px;
       margin-bottom: 40px;
     }
-    .footer-brand img { height: 40px; filter: brightness(10); margin-bottom: 16px; }
+    .footer-brand img { height: 45px; filter: brightness(10); margin-bottom: 16px; }
     .footer-brand p { max-width: 300px; }
     .footer-col h4 { color: #fff; margin-bottom: 20px; }
     .footer-col ul { list-style: none; }
@@ -450,7 +454,8 @@
   <header id="header">
     <div class="container header-inner">
       <div class="logo">
-        <img src="https://via.placeholder.com/160x46/0A2540/FFFFFF?text=LOGO" alt="Logo">
+        <!-- ★★★ ضع شعارك هنا: غيّر 'logo.png' إلى اسم ملفك بالضبط ★★★ -->
+        <img src="logo.png" alt="شعار الشركة">
       </div>
       <nav>
         <ul>
@@ -616,7 +621,7 @@
     <div class="container">
       <div class="cta-section reveal">
         <span class="section-label" style="background:rgba(255,255,255,0.15); color:#fff;"><i class="fas fa-wand-magic-sparkles" style="margin-left: 8px;"></i> لنبدأ معاً</span>
-        <h2>هل أنت مستعد لـ <span style="color: #0066FF; background: #fff; padding: 0 12px; border-radius: 12px;">الانطلاق الرقمي</span>؟</h2>
+        <h2>هل أنت مستعد لـ <span style="color: #004aad; background: #fff; padding: 0 12px; border-radius: 12px;">الانطلاق الرقمي</span>؟</h2>
         <p>احصل على استشارة مجانية مع خبرائنا، ونضع لك خارطة طريق لنجاحك الرقمي.</p>
         <a href="#" class="btn-primary">تواصل مع فريقنا <i class="fas fa-arrow-left"></i></a>
       </div>
@@ -628,7 +633,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="https://via.placeholder.com/160x46/FFFFFF/0A2540?text=LOGO" alt="Logo">
+          <!-- ★★★ ضع شعارك هنا أيضاً (نفس الملف) ★★★ -->
+          <img src="logo.png" alt="شعار الشركة" style="filter: brightness(0) invert(1);">
           <p>شريكك الموثوق في التحول الرقمي. نصنع الفرق بينك وبين المنافسين.</p>
         </div>
         <div class="footer-col">
